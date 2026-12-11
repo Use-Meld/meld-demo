@@ -29,7 +29,7 @@ def list_tasks():
 @app.post("/api/tasks", response_model=Task, status_code=201)
 def create_task(body: TaskCreate):
     global next_id
-    task = Task(id=next_id, name=body.name)
+    task = Task(id=next_id, title=body.title)
     tasks[task.id] = task
     next_id += 1
     return task
