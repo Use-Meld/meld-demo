@@ -1,0 +1,35 @@
+name: Claude Code
+
+# Claude fixes what Meld hands it: Meld's fix loop comments "@claude ..." on a pull request whose check
+# found a break, and this workflow runs on that comment. `allowed_bots` lets Meld's app (meld-main[bot])
+# start it; without it the action ignores comments from bots.
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+
+jobs:
+  claude:
+    if: contains(github.event.comment.body, '@claude')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: Run Claude Code
+        uses: anthropics/claude-code-action@v1
+        with:
+          # A Claude subscription token from `claude setup-token`; each fix runs on that subscription.
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # The workflow's own token pushes the fix, so the Claude GitHub App needn't be installed.
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          allowed_bots: meld-main
