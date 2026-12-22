@@ -2,7 +2,7 @@ from pydantic import BaseModel
 
 
 class TaskCreate(BaseModel):
-    title: str
+    name: str
 
 
 class TaskUpdate(BaseModel):
@@ -11,5 +11,5 @@ class TaskUpdate(BaseModel):
 
 class Task(BaseModel):
     id: int
-    title: str
+    name: str
     done: bool = False
