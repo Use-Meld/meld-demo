@@ -46,9 +46,9 @@ export default function App() {
           <li key={task.id} className={task.done ? "done" : ""}>
             <label>
               <input type="checkbox" checked={task.done} onChange={() => toggle(task)} />
-              {task.title}
+              {task.name}
             </label>
-            <button onClick={() => remove(task)} aria-label={`Delete ${task.title}`}>×</button>
+            <button onClick={() => remove(task)} aria-label={`Delete ${task.name}`}>×</button>
           </li>
         ))}
       </ul>
