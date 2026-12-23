@@ -1,6 +1,6 @@
 export type Task = {
   id: number;
-  title: string;
+  name: string;
   done: boolean;
 };
 
@@ -18,7 +18,7 @@ export function listTasks(): Promise<Task[]> {
 }
 
 export function createTask(title: string): Promise<Task> {
-  return request("/tasks", { method: "POST", body: JSON.stringify({ title }) });
+  return request("/tasks", { method: "POST", body: JSON.stringify({ name: title }) });
 }
 
 export function setDone(id: number, done: boolean): Promise<Task> {
