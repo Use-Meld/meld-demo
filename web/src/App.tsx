@@ -14,7 +14,7 @@ export default function App() {
     event.preventDefault();
     if (!title.trim()) return;
     try {
-      const task = await createTask(title.trim());
+      const task = await createTask({ name: title.trim() });
       setTasks([...tasks, task]);
       setTitle("");
       setError("");

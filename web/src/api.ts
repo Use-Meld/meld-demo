@@ -17,8 +17,8 @@ export function listTasks(): Promise<Task[]> {
   return request("/tasks");
 }
 
-export function createTask(title: string): Promise<Task> {
-  return request("/tasks", { method: "POST", body: JSON.stringify({ title }) });
+export function createTask(task: any): Promise<Task> {
+  return request("/tasks", { method: "POST", body: JSON.stringify(task) });
 }
 
 export function setDone(id: number, done: boolean): Promise<Task> {
